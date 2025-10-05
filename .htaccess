@@ -1,0 +1,26 @@
+# ==== Laravel when docroot = public_html (not /public) ====
+
+Options -Indexes -MultiViews +SymLinksIfOwnerMatch
+RewriteEngine On
+
+# امنع ملفات حساسة
+<FilesMatch "^(artisan|composer\.(json|lock)|package(-lock)?\.json|vite(\.config)?\.js|webpack\.mix\.js|phpunit\.xml|server\.php|\.env)$">
+  Require all denied
+</FilesMatch>
+
+# امنع أي ملف/مجلد مخفي (.git, .env.backup, ...)
+RewriteRule (^|/)\. - [F,L]
+
+# مرّر الأصول تلقائيًا إلى /public (يشمل storage)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(css|js|images|img|fonts|build|mix|storage)/(.*)$ public/$1/$2 [L,NC]
+
+# احجب مجلدات الإطار (بدون storage)
+RewriteRule ^(vendor|bootstrap|app|config|database|resources|routes|tests)/ - [F,L,NC]
+
+# أي طلب آخر يمر عبر public/index.php
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ public/index.php [L]

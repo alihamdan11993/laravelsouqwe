@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind variants;
+@import '../../../../vendor/filament/filament/resources/css/base.css';
+
+@config 'tailwind.config.js';
+@layer components {
+  /* 🧊 تصميم بطاقات الجداول */
+  .filament-tables-container {
+    @apply bg-white/70 dark:bg-gray-800/60 backdrop-blur-xl rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-white/30 dark:border-gray-700/30 overflow-hidden transition-all duration-300;
+  }
+
+  /* 🎀 ترويسة الجدول */
+  .filament-tables-header {
+    @apply bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-900 text-gray-600 dark:text-gray-300 font-semibold uppercase text-[12px] tracking-wider;
+  }
+
+  /* ✨ صفوف الجدول */
+  .filament-tables-row {
+    @apply transition-all duration-300;
+  }
+
+  .filament-tables-row:nth-child(even) {
+    @apply bg-white/60 dark:bg-gray-800/40;
+  }
+
+  .filament-tables-row:hover {
+    @apply bg-blue-50/70 dark:bg-blue-900/40 scale-[1.002];
+  }
+
+  /* 🧾 خلايا الجدول */
+  .filament-tables-cell {
+    @apply px-5 py-3 text-sm text-gray-700 dark:text-gray-200;
+  }
+
+  /* 🧭 عناوين الأعمدة */
+  .filament-tables-header-cell {
+    @apply py-3 px-4 text-xs text-gray-500 dark:text-gray-300 font-medium tracking-wide;
+  }
+
+  /* 🪶 البادجات */
+  .filament-badge {
+    @apply text-xs font-semibold px-3 py-1 rounded-full shadow-sm backdrop-blur-md;
+  }
+
+  .filament-badge-success {
+    @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300;
+  }
+
+  .filament-badge-warning {
+    @apply bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300;
+  }
+
+  .filament-badge-danger {
+    @apply bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300;
+  }
+
+  /* 🧠 الهيدر العلوي في الودجت */
+  .filament-widget h2 {
+    @apply text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4 tracking-tight;
+  }
+}
+
+
+@layer utilities {
+  /* ✨ الحركة الناعمة عند الظهور */
+  @keyframes fadeSlideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeSlideUp 0.6s ease-out both;
+  }
+
+  /* ✨ خفّة ظهور تدريجية لعناصر متعددة */
+  .fade-delay-1 {
+    animation-delay: 0.1s;
+  }
+  .fade-delay-2 {
+    animation-delay: 0.2s;
+  }
+  .fade-delay-3 {
+    animation-delay: 0.3s;
+  }
+  .fade-delay-4 {
+    animation-delay: 0.4s;
+  }
+}
+
+/* ======================= */
+/* ✨ Material Elegant Motion ✨ */
+/* ======================= */
+
+/* حركة الدخول (عند تحميل الصفحة) */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in-up {
+  animation: fadeSlideUp 0.6s ease-out both;
+}
+
+/* تأثير الـ Hover على البطاقات */
+@keyframes softPulse {
+  0% { box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+  50% { box-shadow: 0 8px 22px rgba(0,0,0,0.10); transform: scale(1.02); }
+  100% { box-shadow: 0 4px 15px rgba(0,0,0,0.05); transform: scale(1); }
+}
+
+/* أي عنصر بطاقي أو Widget */
+.card-hover,
+.filament-widget,
+.filament-stats-card {
+  transition: all 0.3s ease;
+}
+.card-hover:hover,
+.filament-widget:hover,
+.filament-stats-card:hover {
+  animation: softPulse 0.8s ease-in-out;
+}
+
+/* ترتيب تأخير بسيط للظهور */
+.fade-delay-1 { animation-delay: 0.1s; }
+.fade-delay-2 { animation-delay: 0.2s; }
+.fade-delay-3 { animation-delay: 0.3s; }
+.fade-delay-4 { animation-delay: 0.4s; }
+
